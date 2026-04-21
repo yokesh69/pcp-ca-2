@@ -1,4 +1,3 @@
-import { useMemo } from "react";
 import { useParams } from "react-router-dom";
 import { useOrder } from "../context/Ordercontext";
 
@@ -6,9 +5,8 @@ const OrderDetailPage = () => {
   const { id } = useParams();
   const { orders } = useOrder();
 
-  const selectedOrder = useMemo(
-    () => (Array.isArray(orders) ? orders : []).find((order) => String(order.orderId) === id),
-    [id, orders],
+  const selectedOrder = (Array.isArray(orders) ? orders : []).find(
+    (order) => String(order.orderId) === id
   );
 
   if (!selectedOrder) {
